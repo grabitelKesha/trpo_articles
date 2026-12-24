@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Мои публикации</title>
+</head>
+<body>
+
+    <h1>МОИ ПУБЛИКАЦИИ</h1>
+
+    <h2>Список всех публикаций</h2>
+
+    <p>Добро пожаловать на страницу публикаций!</p>
+
+    <a href="/articles/create">
+        Создать новую публикацию
+    </a>
+
+    <hr>
+
+    {% for article in articles %}
+
+        <h2>{{ article.title }}</h2>
+
+        <p>{{ article.content }}</p>
+
+        <p>Дата создания: {{ article.created_at }}</p>
+
+        <a href="/articles/{{ article.id }}/edit">
+            Редактировать
+        </a>
+
+        <hr>
+
+    {% empty %}
+
+        <p>Публикаций пока нет. Создайте первую!</p>
+
+    {% endfor %}
+
+</body>
+</html>
